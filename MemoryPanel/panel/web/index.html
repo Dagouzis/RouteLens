@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemoryPanel v2.6 · 共享记忆库</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/tree.css" />
+  <link rel="stylesheet" href="/reflection.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand" id="brandReset" title="点击重置所有筛选">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z" />
+              <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h1>MemoryPanel</h1>
+            <span class="brand-sub">共享记忆 · v2.6</span>
+          </div>
+        </div>
+        <div class="status-pill" id="connStatus" title="正在检测远端 MCP 连接...">
+          <span class="status-dot"></span>
+          <span class="status-text">连接中…</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="搜索键、标题、正文、标签、来源…（按 / 聚焦）"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="icon-mini hidden" title="清空搜索">✕</button>
+          <button
+            type="button"
+            id="remoteSearchBtn"
+            class="search-mode-btn"
+            title="调用远端 MCP search 工具进行服务端检索"
+          >
+            远端检索
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="segmented" id="maskSegmented" role="group" aria-label="隐私打码模式">
+          <button type="button" class="seg-btn active" data-mask="standard" title="自动打码密码、Token、UUID、节点链接（快捷键 M）">
+            <span class="seg-dot dot-shield"></span>标准打码
+          </button>
+          <button type="button" class="seg-btn" data-mask="strict" title="额外遮罩 IP 地址与邮箱，适合截图演示">
+            严格打码
+          </button>
+          <button type="button" class="seg-btn" data-mask="off" title="全部明文显示">
+            明文
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-ghost" id="exportBtn" title="导出本地备份（Markdown / JSON）">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+            <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          <span>导出</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="refreshBtn" title="同步远端记忆库（快捷键 R）">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 11-2.64-6.36L21 8" />
+            <path d="M21 3v5h-5" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="themeBtn" title="切换浅色 / 深色主题">
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="newMemoryBtn" title="写入新记忆（快捷键 N）">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>新建记忆</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Privacy Banner (only visible in strict mode) -->
+    <div class="privacy-banner hidden" id="strictBanner">
+      <span>已启用严格打码。可点击胶囊临时查看。自动识别可能遗漏，分享前请复查。</span>
+      <button type="button" class="link-btn" id="exitStrictBtn">切回标准模式</button>
+    </div>
+
+    <!-- Main Container -->
+    <main class="main-wrap" id="workspace" data-view="tree">
+      <!-- Stats Overview Section -->
+      <section class="stats-panel" id="statsPanel">
+        <div class="stats-header">
+          <div class="stats-title-group">
+            <div class="segmented view-toggle" id="viewSegmented" role="group" aria-label="浏览方式">
+              <button type="button" class="seg-btn active" data-view="tree" title="按类目展开，点击条目加载正文">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                  <rect x="3" y="3" width="6" height="5" rx="1"/><path d="M6 8v11h6M6 12h6"/><rect x="12" y="9.5" width="9" height="5" rx="1"/><rect x="12" y="16.5" width="9" height="5" rx="1"/>
+                </svg>
+                目录树
+              </button>
+              <button type="button" class="seg-btn" data-view="cards" title="卡片网格视图，会加载整库正文">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                卡片
+              </button>
+              <button type="button" class="seg-btn" data-view="timeline" title="按日期时间轴视图，会加载整库正文">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+                </svg>
+                时间轴
+              </button>
+            </div>
+            <h2 class="full-only">统计看板</h2>
+            <span class="meta-caption" id="lastSyncText">等待首次同步…</span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="reflectionBtn" class="btn btn-ghost btn-sm" title="经验复盘与多端类目检查">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M9 15c0-3-4-3-4-7a7 7 0 0114 0c0 4-4 4-4 7zM12 15v-5m-2-2 2 2 2-2"/></svg>
+              经验复盘 <span id="reflectionBadge" class="hidden"></span>
+            </button>
+            <span id="roleBadge" class="id-badge">读取权限中…</span>
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="auditBtn">体检</button>
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="trashBtn">回收站</button>
+            <button type="button" id="toggleStatsBtn" class="btn btn-text full-only">收起看板</button>
+          </div>
+        </div>
+        <div id="syncWarning" class="editor-detect-bar hidden" role="status"></div>
+
+        <div class="stats-grid" id="statsGrid">
+          <!-- KPI 1: Total -->
+          <div class="stat-card">
+            <div class="stat-label">记忆总条目</div>
+            <div class="stat-big-row">
+              <div class="stat-number" id="statTotal">—</div>
+              <span class="stat-badge" id="statFilteredBadge">全部显示</span>
+            </div>
+            <div class="stat-foot" id="statLatestTime">最近更新：—</div>
+          </div>
+
+          <!-- KPI 2: Sources Distribution -->
+          <div class="stat-card stat-card-wide">
+            <div class="stat-label-row">
+              <span class="stat-label">来源分布（点击筛选）</span>
+              <span class="stat-hint" id="statSourceHint">共 0 个来源</span>
+            </div>
+            <div class="source-bar-track" id="sourceBarTrack"></div>
+            <div class="source-legend" id="sourceLegend"></div>
+          </div>
+
+          <!-- KPI 3: Sensitive Audit -->
+          <div class="stat-card stat-card-clickable" id="sensitiveCard" title="点击筛选所有包含敏感凭据的记忆">
+            <div class="stat-label-row">
+              <span class="stat-label">敏感凭据审计</span>
+              <span class="shield-chip" id="sensitiveFilterChip">点击筛出</span>
+            </div>
+            <div class="stat-big-row">
+              <div class="stat-number" id="statSensitiveRecords">—</div>
+              <span class="stat-unit">条含敏感字段</span>
+            </div>
+            <div class="stat-foot" id="statSensitiveHits">共检测到 — 处密码 / 链接 / 密钥</div>
+          </div>
+
+          <!-- KPI 4: Tag Overview -->
+          <div class="stat-card">
+            <div class="stat-label">标签体系</div>
+            <div class="stat-big-row">
+              <div class="stat-number" id="statTagCount">—</div>
+              <span class="stat-unit">个独立标签</span>
+            </div>
+            <div class="stat-foot" id="statTopTag">最高频：—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter & View Controls -->
+      <section class="toolbar-card full-only">
+        <div class="toolbar-row">
+          <div class="filter-group">
+            <span class="filter-label">来源</span>
+            <div class="chip-row" id="sourceFilterRow"></div>
+          </div>
+
+          <div class="toolbar-actions">
+            <label class="select-wrap">
+              <select id="lifecycleSelect" aria-label="有效状态">
+                <option value="active">有效记忆</option>
+                <option value="review" id="dueOption">待复查</option>
+                <option value="expired" id="expiredOption">已过期</option>
+                <option value="all">含过期</option>
+              </select>
+            </label>
+            <label class="select-wrap">
+              <select id="tierSelect" aria-label="按层级筛选">
+                <option value="">全部层级</option>
+                <option value="core">核心</option>
+                <option value="warm">常用</option>
+                <option value="temp">临时</option>
+                <option value="index">目录</option>
+              </select>
+            </label>
+            <label class="select-wrap" title="排序方式">
+              <select id="sortSelect">
+                <option value="newest">最近更新</option>
+                <option value="oldest">最早更新</option>
+                <option value="id_desc">ID 降序</option>
+                <option value="longest">内容最长</option>
+              </select>
+            </label>
+
+
+          </div>
+        </div>
+
+        <div class="toolbar-row tag-cloud-row">
+          <div class="filter-group tag-cloud-group">
+            <div class="tag-header-left">
+              <span class="filter-label">标签云</span>
+              <button type="button" class="mini-toggle" id="tagLogicBtn" title="切换多标签组合匹配逻辑">
+                逻辑：任一 (OR)
+              </button>
+            </div>
+            <div class="tag-cloud" id="tagCloud"></div>
+          </div>
+        </div>
+
+        <div class="active-filters hidden" id="activeFiltersBar">
+          <span class="active-filters-summary" id="activeFiltersSummary"></span>
+          <button type="button" class="btn btn-text" id="resetFiltersBtn">清空全部筛选</button>
+        </div>
+      </section>
+
+      <!-- Content Area -->
+      <section class="content-area">
+        <div id="loadingState" class="empty-state">
+          <div class="spinner"></div>
+          <p>正在从远端 MCP 记忆库加载数据…</p>
+        </div>
+
+        <div id="errorState" class="empty-state hidden">
+          <div class="empty-icon">⚠️</div>
+          <h3>无法连接记忆库</h3>
+          <p id="errorMessage"></p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="retryBtn">重新连接</button>
+            <button type="button" class="btn btn-ghost" id="reloadConfigBtn">重新读取本地配置</button>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">🔍</div>
+          <h3>没有匹配的记忆</h3>
+          <p>尝试放宽关键词、来源或标签条件，或点击右上角新建一条记忆。</p>
+          <button type="button" class="btn btn-ghost" id="emptyResetBtn">重置筛选</button>
+        </div>
+
+        <div id="treeView" class="library hidden">
+          <nav class="library-side" aria-label="共享记忆目录">
+            <div class="library-head">
+              <h2>记忆目录</h2>
+              <button type="button" id="foldTree" class="btn btn-text" title="收起全部类目">全部收起</button>
+            </div>
+            <div class="library-nav" id="libraryNav"></div>
+            <div class="library-foot">
+              <label><input type="checkbox" id="treeExpired"/>含过期</label>
+              <span id="treeCount"></span>
+            </div>
+          </nav>
+          <section id="libraryPane" class="library-pane" aria-label="记忆内容">
+            <header class="library-path">
+              <nav id="libraryPath" aria-label="当前位置"></nav>
+              <span id="treeLevel"></span>
+            </header>
+            <div id="libraryBody" class="library-body" aria-live="polite"></div>
+            <div id="inlineReader"></div>
+          </section>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="cardsGrid" class="cards-grid hidden"></div>
+
+        <!-- Timeline View -->
+        <div id="timelineView" class="timeline-view hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Right Slide-over Detail Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="detail-drawer hidden" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-meta-top">
+        <span class="id-badge" id="drawerId">#0</span>
+        <span class="source-badge" id="drawerSource">source</span>
+        <span class="drawer-time" id="drawerTime"></span>
+      </div>
+      <button type="button" class="btn btn-icon" id="closeDrawerBtn" title="关闭（Esc）">✕</button>
+    </div>
+
+    <div class="drawer-toolbar">
+      <button type="button" class="btn btn-ghost btn-sm" id="drawerToggleMaskBtn">临时显示本条明文</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="drawerCopyRawBtn" title="复制完整原文到剪贴板">复制原文</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="drawerCopyMaskedBtn" title="复制脱敏版文本到剪贴板">复制脱敏版</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="drawerExportMdBtn" title="下载此条记忆为 Markdown">导出 .md</button>
+      <div class="spacer"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="historyBtn">历史版本</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="renameBtn">改键</button>
+      <button type="button" class="btn btn-primary btn-sm" id="drawerEditBtn">编辑</button>
+      <button type="button" class="btn btn-danger btn-sm" id="drawerDeleteBtn">移入回收站</button>
+    </div>
+
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="record-meta" id="drawerMeta"></div>
+      <div class="drawer-tags" id="drawerTags"></div>
+      <div class="drawer-sensitive-note hidden" id="drawerSensitiveNote"></div>
+      <article class="drawer-content" id="drawerContent"></article>
+    </div>
+  </aside>
+
+  <!-- Create / Edit Modal -->
+  <div class="modal-backdrop hidden" id="editorModal">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="editorTitle">新建记忆</h3>
+          <p class="modal-sub hidden" id="editorSub"></p>
+        </div>
+        <button type="button" class="btn btn-icon" id="closeEditorBtn" title="关闭">✕</button>
+      </div>
+      <form id="editorForm" class="modal-body" autocomplete="off">
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="inputKey">唯一主题键</label>
+            <input type="text" id="inputKey" placeholder="例如 project.demo" required />
+          </div>
+          <div class="form-row-2" style="gap:10px;margin:0">
+            <div class="form-field">
+              <label for="inputTier">分层（tier）</label>
+              <select id="inputTier">
+                <option value="core">core（长期核心）</option>
+                <option value="warm" selected>warm（常用配置）</option>
+                <option value="temp">temp（临时态）</option>
+                <option value="index">index（路由目录）</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="inputExpires" id="expiresLabel">过期日</label>
+              <input type="date" id="inputExpires" />
+            </div>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="inputTitle">标题</label>
+            <input type="text" id="inputTitle" placeholder="留空由正文生成" />
+            <span class="record-meta" id="editorSource"></span>
+          </div>
+          <div class="form-field">
+            <label for="inputTags">标签（tags，逗号分隔）</label>
+            <input type="text" id="inputTags" placeholder="例如 config,decision,project" />
+            <div class="quick-pills" id="tagQuickPills"></div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="inputVerified">上次核验日（北京时间）</label>
+            <input type="date" id="inputVerified" />
+            <div class="quick-pills">
+              <button type="button" class="mini-pill" id="verifiedToday">今天已核验</button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="inputReview">下次复查日（仅提醒，保留内容）</label>
+            <input type="date" id="inputReview" />
+            <div class="quick-pills">
+              <button type="button" class="mini-pill" id="reviewWeek">7 天后</button>
+              <button type="button" class="mini-pill" id="reviewMonth">30 天后</button>
+              <button type="button" class="mini-pill" id="reviewClear">清空复查日</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <div class="label-row">
+            <label for="inputText">记忆正文（支持多行结构化文本 / Markdown）</label>
+            <span class="char-counter" id="charCounter">0 字符 · 0 行</span>
+          </div>
+          <textarea
+            id="inputText"
+            rows="8"
+            placeholder="建议首行写清主题，例如：【决策】xxx 配置变更&#10;- 背景与结论&#10;- 路径与参数"
+            required
+          ></textarea>
+          <div class="editor-detect-bar hidden" id="editorDetectBar"></div>
+        </div>
+        <div class="editor-detect-bar hidden" id="editorError" role="alert"></div>
+        <details id="compareBox" class="version-card hidden">
+          <summary>对照最新版本，草稿保持原样</summary>
+          <pre id="latestPreview"></pre>
+          <button type="button" class="btn btn-ghost btn-sm" id="mergeBtn">保留我的改动，合并到最新版本</button>
+        </details>
+
+        <div class="modal-footer">
+          <span class="shortcut-hint">Ctrl + Enter 快捷保存</span>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="cancelEditorBtn">取消</button>
+            <button type="submit" class="btn btn-primary" id="saveEditorBtn">保存到记忆库</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Export Backup Modal -->
+  <div class="modal-backdrop hidden" id="exportModal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="exportTitle">导出记忆快照</h3>
+          <p class="modal-sub">快照不含回收站或历史版本。完整恢复请使用服务器数据库备份。</p>
+        </div>
+        <button type="button" class="btn btn-icon" id="closeExportBtn" title="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label>导出格式</label>
+          <div class="option-grid">
+            <label class="radio-card">
+              <input type="radio" name="exportFormat" value="markdown" checked />
+              <div>
+                <strong>Markdown 归档（.md）</strong>
+                <span>可读性最佳，按时间整理成结构化文档</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="exportFormat" value="json" />
+              <div>
+                <strong>结构化数据（.json）</strong>
+                <span>明文模式保留键、版本、层级、有效期等所有条目字段</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>导出范围</label>
+          <div class="option-grid">
+            <label class="radio-card">
+              <input type="radio" name="exportScope" value="all" checked />
+              <div>
+                <strong>全量快照（含已过期）</strong>
+                <span id="exportAllCount">共 0 条</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="exportScope" value="filtered" />
+              <div>
+                <strong id="exportFilteredLabel">仅当前筛选结果</strong>
+                <span id="exportFilteredCount">共 0 条</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>隐私脱敏处理</label>
+          <div class="option-grid">
+            <label class="radio-card">
+              <input type="radio" name="exportPrivacy" value="raw" />
+              <div>
+                <strong>明文导出</strong>
+                <span>包含敏感原文，请妥善保管</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="exportPrivacy" value="masked" checked />
+              <div>
+                <strong>自动脱敏导出（严格）</strong>
+                <span>按规则隐藏已识别的敏感字段，分享前请复查</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="security-tip" id="exportSecurityTip">
+          全量导出时会重新拉取并校验条数。筛选导出使用当前页面缓存。请将明文文件保存在私密加密目录，切勿提交到 Git。
+        </div>
+
+        <div class="modal-footer">
+          <span></span>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="cancelExportBtn">取消</button>
+            <button type="button" class="btn btn-primary" id="confirmExportBtn">下载快照</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-backdrop hidden" id="deleteModal">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <div class="modal-header">
+        <h3 id="deleteTitle">将该记忆移入回收站？</h3>
+        <button type="button" class="btn btn-icon" id="closeDeleteBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-warn" id="deleteNote">移入后将不再参与检索，清理前可从回收站恢复。满 14 天后可被永久清理。</p>
+        <div class="delete-preview" id="deletePreview"></div>
+        <div class="modal-footer">
+          <span></span>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="cancelDeleteBtn">取消</button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">移入回收站</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="versionsModal">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="versionsTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="versionsTitle">历史版本</h3>
+          <p class="modal-sub" id="versionsHint"></p>
+        </div>
+        <button class="btn btn-icon" type="button" id="closeVersionsBtn" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="versionsBody" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="renameModal">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+      <div class="modal-header">
+        <h3 id="renameTitle">修改唯一主题键</h3>
+        <button class="btn btn-icon" type="button" id="closeRenameBtn" aria-label="关闭">✕</button>
+      </div>
+      <form class="modal-body" id="renameForm" autocomplete="off">
+        <div id="renameCurrent" class="record-meta"></div>
+        <div class="form-field">
+          <label for="renameKey">新键（归一化后须未被占用）</label>
+          <input id="renameKey" type="text" placeholder="例如 project.demo" required />
+        </div>
+        <span class="modal-sub">改键会保留 ID 和正文，原键的外部引用需要同步更新。</span>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" id="cancelRenameBtn">取消</button>
+          <button class="btn btn-primary" type="submit" id="submitRenameBtn">确认改键</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="reflectionModal">
+    <section class="modal-dialog rf-panel" role="dialog" aria-modal="true" aria-labelledby="reflectionTitle">
+      <header class="modal-header">
+        <div><h3 id="reflectionTitle">经验复盘</h3>
+          <p class="modal-sub">候选只保存在本机。逐条确认后，各客户端才能在共享库中查到。</p>
+        </div>
+        <button type="button" id="reflectionClose" class="btn btn-icon" aria-label="关闭复盘窗口">✕</button>
+      </header>
+      <div class="rf-tools">
+        <div class="segmented" role="group" aria-label="复盘视图">
+          <button type="button" id="rfInbox" class="seg-btn">待确认</button>
+          <button type="button" id="rfLibrary" class="seg-btn">已入库</button>
+          <button type="button" id="rfMap" class="seg-btn">类目检查</button>
+        </div>
+        <button type="button" id="rfCopy" class="btn btn-ghost btn-sm">复制复盘请求</button>
+      </div>
+      <div id="rfBody" class="rf-body" aria-live="polite"></div>
+      <div id="rfStatus" class="hidden" role="status"></div>
+    </section>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/redactor.js"></script>
+  <script src="/tree.js"></script>
+  <script src="/reflection.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
