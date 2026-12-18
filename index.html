@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>RouteLens · 分流监控</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+***
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--><symbol id="i-LayoutGrid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol><symbol id="i-History" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol id="i-Stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol><symbol id="i-Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="i-Download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol><symbol id="i-Settings2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol><symbol id="i-SkipBack" viewBox="0 0 24 24"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></symbol><symbol id="i-SkipForward" viewBox="0 0 24 24"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></symbol><symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="i-Waypoints" viewBox="0 0 24 24"><path d="m10.586 5.414-5.172 5.172"/><path d="m18.586 13.414-5.172 5.172"/><path d="M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></symbol><symbol id="i-Maximize2" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol><symbol id="i-ChartNoAxesCombined" viewBox="0 0 24 24"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></symbol><symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="i-ArrowDownLeft" viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></symbol><symbol id="i-ArrowUpRight" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="i-ChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-ShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-Server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol><symbol id="i-Merge" viewBox="0 0 24 24"><path d="m8 6 4-4 4 4"/><path d="M12 2v10.3a4 4 0 0 1-1.172 2.872L4 22"/><path d="m20 22-5-5"/></symbol><symbol id="i-Split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></symbol><symbol id="i-Radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-Route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol><symbol id="i-Timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-Network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="i-Cable" viewBox="0 0 24 24"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></symbol><symbol id="i-Power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol><symbol id="i-ArrowDownRight" viewBox="0 0 24 24"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></symbol><symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-AppWindow" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></symbol><symbol id="i-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-Minimize2" viewBox="0 0 24 24"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></symbol><symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-FileChartLine" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m16 13-3.5 3.5-2-2L8 17"/></symbol><symbol id="i-Sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></symbol><symbol id="i-FileJson" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></symbol></svg>
+<header>
+ <div class="head wrap">
+  <div class="brand"><img src="icon.svg" alt="" width="37" height="37">RouteLens</div>
+  <nav aria-label="主菜单">
+    <button data-page="overview" class="active"><i data-ico="LayoutGrid"></i>实时总览</button>
+    <button data-page="events"><i data-ico="History"></i>事件记录</button>
+    <button data-page="check"><i data-ico="Stethoscope"></i>路由诊断</button>
+  </nav>
+  <div class="tools">
+   <div id="signal" role="status"><span class="dot"></span><span id="status">连接中</span><time id="clock">--:--:--</time></div>
+   <button class="ib" id="pause" title="暂停画面" aria-label="暂停画面"><i data-ico="Pause"></i></button>
+   <span class="sep"></span>
+   <button id="export" class="outlined"><i data-ico="Download"></i><span>导出</span></button>
+   <button id="settings" class="ib" title="显示设置" aria-label="显示设置"><i data-ico="Settings2"></i></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="notice" hidden></div>
+ <div id="timeline" hidden>
+   <div class="row"><i data-ico="History"></i><strong id="review">历史回看</strong><time id="reviewTime"></time></div>
+   <button class="ib" id="prev" aria-label="上一帧"><i data-ico="SkipBack"></i></button>
+   <input type="range" min="0" max="0" value="0" id="scrub" aria-label="回看时间">
+   <button class="ib" id="next" aria-label="下一帧"><i data-ico="SkipForward"></i></button>
+   <button id="resume" class="pill"><i data-ico="Play"></i>返回实时</button>
+ </div>
+ <section id="overview">
+  <article class="map panel" id="map">
+   <div class="top row">
+    <h1><i data-ico="Waypoints"></i>分流拓扑</h1>
+    <button id="state" class="badge" title="查看路由诊断">正在读取</button>
+    <div class="map-meta row"><span id="tun">TUN —</span><span class="sep"></span><button class="ib" id="expand" title="放大拓扑" aria-label="放大拓扑"><i data-ico="Maximize2"></i></button></div>
+   </div>
+   <div class="graph" id="graph">
+    <div class="column apps">
+      <button class="entity app cyan" data-detail="app:0"></button>
+      <button class="entity app violet" data-detail="app:1"></button>
+    </div>
+    <div class="mesh" aria-hidden="true"><svg id="wires" width="100%" height="100%" fill="none"></svg><span class="tag cyan" id="rule0"></span><span class="tag violet" id="rule1"></span></div>
+    <button id="core" data-detail="core" aria-label="查看 Xray 核心信息">
+      <svg viewBox="0 0 340 250" class="chip" fill="none" aria-hidden="true">
+        <defs>
+         <radialGradient id="aura"><stop stop-color="#359afa" stop-opacity=".32"/><stop offset=".55" stop-color="#0f9dcb" stop-opacity=".13"/><stop offset="1" stop-color="#18316f" stop-opacity="0"/></radialGradient>
+         <linearGradient id="edge"><stop stop-color="#23588f"/><stop offset=".12" stop-color="#2e9ed0"/><stop offset=".45" stop-color="#18527e"/><stop offset=".5" stop-color="#268ab8"/><stop offset=".54" stop-color="#164d77"/><stop offset=".88" stop-color="#134675"/><stop offset="1" stop-color="#268db5"/></linearGradient>
+         <linearGradient id="glass" x1="0%" y1="0%" x2="94%" y2="100%"><stop stop-color="#52d8ff"/><stop offset=".44" stop-color="#257fc2"/><stop offset=".8" stop-color="#1a5198"/><stop offset="1" stop-color="#51cac5"/></linearGradient>
+         <linearGradient id="strip"><stop stop-color="#3dfbdd"/><stop offset=".3" stop-color="#56c8ff"/><stop offset=".7" stop-color="#6081ff"/><stop offset="1" stop-color="#b299ff"/></linearGradient>
+         <linearGradient id="arc"><stop stop-color="#40f7e4"/><stop offset=".45" stop-color="#448ce6"/><stop offset=".6" stop-color="#435eb8"/><stop offset="1" stop-color="#9e8aff"/></linearGradient>
+         <filter id="bloom" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+         <filter id="halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.3"/></filter>
+         <path id="plate" d="M90 113Q81 108 90 102L159 64Q170 58 181 64L250 102Q259 108 250 113L181 152Q170 158 159 152Z"/>
+         <path id="wall" d="M85.5 107.5V120Q85.5 123 90 125.5L159 164.5Q170 171 181 164.5L250 125.5Q254.5 123 254.5 120V107.5Q254.5 110.5 250 113L181 152Q170 158 159 152L90 113Q85.5 110.5 85.5 107.5Z"/>
+         <g id="layer">
+          <use href="#wall" fill="url(#edge)" stroke="#4a98ba" stroke-width=".8"/>
+          <use href="#plate" fill="#113755" stroke="url(#strip)" stroke-width="1.3"/>
+          <use href="#plate" transform="translate(17 10.8) scale(.9)" stroke="#56aace" stroke-opacity=".54"/>
+          <path d="M92 121L160 159Q170 165 180 159L249 121" stroke="url(#strip)" stroke-opacity=".8"/>
+          <path d="M100 124L112 131M116 133L120 135M123 137L127 139" stroke="#8ffff0" stroke-width="2" stroke-linecap="round"/>
+          <path d="M219 139L225 135M230 133L234 130M239 128L243 125" stroke="#b1c7ff" stroke-width="2.5" stroke-linecap="round"/>
+         </g>
+        </defs>
+        <ellipse cx="170" cy="132" rx="168" ry="117" fill="url(#aura)"/>
+        <g opacity=".5" stroke="url(#arc)" stroke-width=".9">
+         <ellipse cx="170" cy="142" rx="151" ry="78" opacity=".36" stroke-dasharray="3 5"/>
+         <ellipse cx="170" cy="142" rx="135" ry="70" opacity=".55"/>
+         <ellipse cx="170" cy="142" rx="120" ry="63" stroke-dasharray="1.5 6"/>
+         <path d="M34 143A136 71 0 0 1 85 87M275 187A136 71 0 0 0 306 143M75 202A150 77 0 0 0 108 213" stroke-width="2"/>
+        </g>
+        <use href="#plate" transform="translate(0 48)" fill="#020819" stroke="#244995" stroke-width="6" filter="url(#bloom)"/>
+        <use href="#layer" transform="translate(0 32)" opacity=".86"/>
+        <use href="#plate" transform="translate(0 29)" stroke="url(#strip)" stroke-width="6" filter="url(#bloom)"/>
+        <use href="#layer" transform="translate(0 10)"/>
+        <use href="#plate" transform="translate(0 11)" stroke="#66e3ff" stroke-width="5" filter="url(#bloom)"/>
+        <g class="hoverchip">
+          <use href="#layer" transform="translate(0 -15)"/>
+          <use href="#plate" transform="translate(0 -15)" stroke="#97f5ff" stroke-width="1.5" fill="url(#glass)"/>
+          <use href="#plate" transform="translate(16.9 -4.3) scale(.9)" stroke="#b5edff" stroke-width="1" opacity=".64"/>
+          <path d="M101 91L160 59Q170 53 181 59L241 92L192 106L123 104Z" fill="#adfcff" opacity=".08"/>
+          <g transform="matrix(1 .55 -1 .55 170 92)" stroke="#e5ffff" stroke-width="5.9" stroke-linejoin="round" stroke-linecap="round">
+            <path id="flowglyph" d="M-21 17H-12Q-7 17 -7 11V-10Q-7 -17 0 -17H21M-17 -17H-6M5 4V11Q5 17 12 17H21"/>
+            <use href="#flowglyph" filter="url(#halo)" stroke="white"/>
+            <g fill="#efffff" stroke="none"><circle cx="-21" cy="17" r="5.3"/><circle cx="21" cy="17" r="5.3"/><circle cx="-17" cy="-17" r="5.3"/><circle cx="21" cy="-17" r="5.3"/></g>
+          </g>
+        </g>
+      </svg>
+      <span class="corelabel"><b><span class="dot"></span>Xray</b><span class="port" id="port">—</span></span>
+    </button>
+    <div class="column nodes">
+      <button class="entity node cyan" data-detail="node:0"></button>
+      <button class="entity node violet" data-detail="node:1"></button>
+    </div>
+   </div>
+  </article>
+  <div class="grid">
+    <article class="panel traffic">
+     <div class="row top">
+      <h2 class="modes"><i data-ico="ChartNoAxesCombined"></i><button id="hostMode" aria-pressed="true">本机流量</button><span class="sep"></span><button id="appMode" aria-pressed="false">应用连接</button></h2><button class="mini-help" title="统计范围和峰值" aria-label="统计范围和峰值" data-detail="traffic"><i data-ico="CircleHelp"></i></button>
+      <div class="segments" id="window"><button data-seconds="60" class="active">1 分钟</button><button data-seconds="300">5 分钟</button><button data-seconds="900">15 分钟</button></div>
+     </div>
+     <div class="rates">
+       <div class="rate cyan"><span class="rate-icon"><i data-ico="ArrowDownLeft"></i></span><span class="dir">下载</span><b id="rx">—</b><small id="rxUnit">KB/s</small></div>
+       <div class="rate violet"><span class="rate-icon"><i data-ico="ArrowUpRight"></i></span><span class="dir">上传</span><b id="tx">—</b><small id="txUnit">KB/s</small></div>
+     </div>
+     <div id="chart" role="img" aria-label="本机上传与下载速率历史图，点击可回看"><svg id="plot" width="100%" height="100%"></svg><div id="cursor" hidden></div><div id="tip" hidden></div></div>
+    </article>
+    <article class="panel recent">
+     <div class="row top"><h2><i data-ico="Activity"></i>最近事件</h2><button class="textbutton" data-go="events">查看全部<i data-ico="ArrowUpRight"></i></button></div>
+     <div id="recent"></div>
+    </article>
+  </div>
+ </section>
+ <section id="events" hidden>
+   <div class="page-title"><h1>事件记录</h1><span id="eventtotal"></span></div>
+   <article class="panel">
+     <div class="filters row"><div class="segments" id="eventfilters"><button data-filter="all" class="active">全部</button><button data-filter="codex">Codex</button><button data-filter="agy">Antigravity</button><button data-filter="system">系统</button></div><label class="search"><i data-ico="Search"></i><input type="search" placeholder="搜索事件" id="query" aria-label="搜索事件"></label></div>
+     <div id="eventlist"></div>
+     <div class="pager row"><span id="pageInfo"></span><button class="ib" id="older" aria-label="上一页"><i data-ico="ChevronLeft"></i></button><button class="ib" id="newer" aria-label="下一页"><i data-ico="ChevronRight"></i></button></div>
+   </article>
+ </section>
+ <section id="check" hidden>
+   <div class="page-title"><h1>路由诊断</h1><span id="checked"></span></div>
+   <article class="panel findings" id="findings"></article>
+   <div class="note"><i data-ico="Info"></i><span>诊断依据本机进程、Xray 配置和 TCP 连接表。进程规则描述预期路径，实际出口还取决于规则顺序、目标地址和已有连接。全程不向节点发送探测请求。</span></div>
+ </section>
+ <footer class="row"><span><i data-ico="ShieldCheck"></i>本机只读</span><span class="sep"></span><span id="retention">最近 15 分钟</span><button class="textbutton" id="help">使用说明<i data-ico="CircleHelp"></i></button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="row d-head"><h2 id="dialogTitle"></h2><button id="close" class="ib" aria-label="关闭"><i data-ico="X"></i></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<!--recording-->
+<script src="app.js"></script>
+</body>
+</html>

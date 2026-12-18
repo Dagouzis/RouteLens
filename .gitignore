@@ -1,0 +1,27 @@
+# Local build products and IDE caches
+*.exe
+*.pdb
+*.dll
+*.user
+.vs/
+.vscode/
+bin/
+obj/
+
+# Exported sessions and machine-specific configuration
+*.html
+!index.html
+*.json
+*.csv
+*.zip
+*.log
+*.db
+*.db-*
+.env*
+guiConfigs/
+binConfigs/
+reports/
+*.png
+!docs/overview.png
+Thumbs.db
+.DS_Store
