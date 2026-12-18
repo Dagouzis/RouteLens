@@ -4,10 +4,6 @@ RouteLens 帮你在 Windows 上查看 Codex 和 Antigravity 各自匹配的代�
 
 **A local, read-only Windows dashboard for Codex and Antigravity connections through v2rayN and Xray.** It shows expected routes and observed TCP connections separately. Build with `./build.ps1` and launch `RouteLens.exe`. The dashboard is in Simplified Chinese.
 
-![RouteLens 显示两个应用、路由规则、Xray 出口和本机流量的模拟场景](docs/overview.png)
-
-*上图使用模拟数据，节点名称和连接数均为示例。*
-
 ## 快速开始
 
 从 GitHub 下载并解压仓库，或使用下面的命令。在 Windows 10/11 的 PowerShell 中运行，需启用 .NET Framework 4.8。

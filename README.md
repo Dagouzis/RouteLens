@@ -13,10 +13,6 @@
 
 > **A local, read-only Windows dashboard for Codex and Antigravity connections through v2rayN and Xray.**
 
-![RouteLens 模拟场景总览](RouteLens/docs/overview.png)
-
-*上图使用模拟数据，节点名称和连接数均为示例。*
-
 ### 主要功能
 
 - **分流拓扑与规则诊断**：区分展示「按规则预计的出口」与「本机实测观测到的已建立 TCP 连接」，直观判断两个 AI 客户端是否按预期分流到不同出站节点，或共享了同一出口。
@@ -42,6 +38,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ## 二、MemoryPanel · 多端 MCP 共享记忆库与本地管理面板
 
 > **A self-hosted SQLite MCP shared-memory server (`server/`) paired with a zero-dependency local visual management dashboard (`panel/`).**
+
+![MemoryPanel 目录树与提醒概览](MemoryPanel/docs/overview.png)
+
+*上图使用模拟数据，展示默认 L0 三级目录树与 7 天到期/复查提醒概览。*
 
 面向同时使用多个 AI 编程工具（如 Codex、Claude Code、Antigravity、Cursor 等）的开发者，让各端通过统一 MCP 接口共享结构化事实、偏好与项目复盘经验，并通过本地面板进行安全审计、编辑与版本管理。
 
@@ -122,10 +122,10 @@ python server.py
 │   ├── Host.cs
 │   ├── build.ps1
 │   ├── index.html / style.css / app.js
-│   ├── docs/overview.png
 │   └── tests/
 └── MemoryPanel/                  # 多端 MCP 共享记忆库与本地管理面板
     ├── README.md
+    ├── docs/overview.png
     ├── panel/                    # 纯 Python 标准库本地面板 + 原生前端 + Windows 托盘源码
     └── server/                   # Streamable HTTP MCP 服务端 + SQLite 运维与备份工具
 ```

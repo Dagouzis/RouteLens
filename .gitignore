@@ -40,7 +40,6 @@ RouteLens/*.html
 RouteLens/*.json
 RouteLens/*.csv
 RouteLens/*.png
-!RouteLens/docs/overview.png
 guiConfigs/
 binConfigs/
 reports/
